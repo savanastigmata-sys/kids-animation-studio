@@ -58,4 +58,4 @@ const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
  <div style={{position:'absolute',top:245,left:45,fontSize:30,fontWeight:900,color:'#fff',textShadow:'0 3px 6px #345'}}>{index+1} / 6</div>
  </AbsoluteFill>;
 };
-export const KidsStory:React.FC=()=> <AbsoluteFill style={{fontFamily:'Arial,sans-serif'}}><Audio src={staticFile('audio/narration.wav')} volume={1}/><Audio src={staticFile('audio/music.wav')} volume={0.12}/>{story.scenes.map((s,i)=><Sequence key={i} from={i*300} durationInFrames={300}><Scene data={s} index={i}/></Sequence>)}</AbsoluteFill>;
+export const KidsStory:React.FC=()=> <AbsoluteFill style={{fontFamily:'Arial,sans-serif'}}><Audio src={staticFile('audio/narration.mp3')} volume={1}/><Audio src={staticFile('audio/music.wav')} volume={0.12}/>{story.scenes.map((s,i)=><Sequence key={i} from={i*300} durationInFrames={300}><Scene data={s} index={i}/></Sequence>)}</AbsoluteFill>;
