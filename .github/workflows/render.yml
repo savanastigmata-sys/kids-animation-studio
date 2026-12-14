@@ -1,5 +1,7 @@
 name: AUTO VIDEO STUDIO - Kids Final MP4
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
