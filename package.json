@@ -1,0 +1,20 @@
+{
+  "name": "kids-animation-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated 2D children's animation studio",
+  "scripts": {
+    "build": "remotion render src/index.ts RabbitGarden output/rabbit-garden.mp4 --codec h264",
+    "audio": "node scripts/generate-audio.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.309",
+    "remotion": "4.0.309",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}
