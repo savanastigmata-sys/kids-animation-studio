@@ -1,48 +1,48 @@
 {
-  "title": "The Little Rabbit and the Magical Garden",
+  "title": "Luna and the Little Star",
   "language": "en",
   "scenes": [
     {
-      "title": "A Curious Little Rabbit",
-      "caption": "Milo loved exploring the world around him.",
-      "narration": "In a quiet little meadow lived Milo, a curious rabbit who loved discovering new things.",
-      "background": "meadow",
-      "action": "hop"
-    },
-    {
-      "title": "A Tiny Golden Light",
-      "caption": "One morning, a golden light danced in the grass.",
-      "narration": "One sunny morning, Milo noticed a tiny golden light sparkling between the flowers.",
-      "background": "sunny",
-      "action": "look"
-    },
-    {
-      "title": "The Secret Path",
-      "caption": "He followed it along a winding path.",
-      "narration": "He followed the little light along a winding path, past soft green leaves and colorful flowers.",
-      "background": "forest",
-      "action": "walk"
-    },
-    {
-      "title": "The Magical Garden",
-      "caption": "A beautiful garden appeared before his eyes!",
-      "narration": "At the end of the path, Milo found a magical garden filled with glowing flowers and friendly butterflies.",
-      "background": "garden",
+      "title": "A Star Falls",
+      "caption": "A tiny star landed softly in the forest.",
+      "narration": "One peaceful evening, Luna the little rabbit saw a tiny star fall from the sky and land in the forest nearby.",
+      "background": "sunset",
       "action": "wow"
     },
     {
-      "title": "A New Friend",
-      "caption": "A shy little frog waved hello.",
-      "narration": "A little frog named Pip peeked out from behind a leaf and gave Milo a cheerful wave.",
-      "background": "garden",
-      "action": "wave"
+      "title": "A Shy Little Star",
+      "caption": "The little star was lost and afraid.",
+      "narration": "Behind a soft green leaf, Luna found the little star. It was glowing gently, but it looked very worried because it could not find its way home.",
+      "background": "forest",
+      "action": "look"
     },
     {
-      "title": "The Best Discovery",
-      "caption": "The best adventures are even better with friends.",
-      "narration": "Milo and Pip became friends. And Milo learned that the most magical discoveries are the friends we meet along the way.",
-      "background": "sunset",
+      "title": "A Helpful Friend",
+      "caption": "Luna promised to help the star.",
+      "narration": "Luna smiled and promised to help. The little star brightened just a bit, happy to know it was not alone.",
+      "background": "meadow",
       "action": "happy"
+    },
+    {
+      "title": "Through the Garden",
+      "caption": "They followed a trail of glowing flowers.",
+      "narration": "Together they followed a trail of glowing flowers through a beautiful garden. Fireflies danced around them like tiny lanterns.",
+      "background": "garden",
+      "action": "walk"
+    },
+    {
+      "title": "A Bright Idea",
+      "caption": "The highest hill was close by!",
+      "narration": "Then Luna remembered the tallest hill nearby. From its top, the little star might be able to reach the night sky again.",
+      "background": "sunny",
+      "action": "hop"
+    },
+    {
+      "title": "Home in the Sky",
+      "caption": "A new friend always shines bright.",
+      "narration": "At the top of the hill, the little star floated back into the sky. It twinkled brightly to thank Luna. And from that night on, Luna always had a special star watching over her.",
+      "background": "sunset",
+      "action": "wave"
     }
   ]
 }
