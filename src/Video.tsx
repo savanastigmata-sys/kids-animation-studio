@@ -1,8 +1,61 @@
 import React from 'react';
-import {AbsoluteFill,Audio,Sequence,interpolate,staticFile,useCurrentFrame} from 'remotion';
+import {AbsoluteFill,Audio,Sequence,interpolate,useCurrentFrame,staticFile} from 'remotion';
 import story from '../input/story.json';
+
 type SceneData=typeof story.scenes[number];
-const palettes:Record<string,string[]>={meadow:['#8bd8ff','#d9f5ff','#8fd477','#65bd69'],sunny:['#78d5ff','#e7f9ff','#a4dc77','#71c56b'],forest:['#8bcbe9','#d4eff0','#78bd7b','#4c9c68'],garden:['#9bdcff','#f5e9ff','#9cda83','#65b978'],sunset:['#f6a7a0','#ffe0ae','#b3cf7c','#6ba878']};
-const Bunny:React.FC<{action:string}>=({action})=>{const f=useCurrentFrame();const bounce=Math.sin(f/9)*(action==='hop'?22:7);const arm=action==='wave'||action==='happy';return <div style={{position:'absolute',left:'50%',bottom:145,transform:`translateX(-50%) translateY(${bounce}px)`,width:330,height:500}}><svg viewBox="0 0 330 500" width="100%" height="100%"><ellipse cx="120" cy="78" rx="35" ry="93" fill="#fff" stroke="#a98f8a" strokeWidth="7" transform="rotate(-12 120 78)"/><ellipse cx="210" cy="78" rx="35" ry="93" fill="#fff" stroke="#a98f8a" strokeWidth="7" transform="rotate(12 210 78)"/><ellipse cx="120" cy="80" rx="15" ry="62" fill="#f6b7c8"/><ellipse cx="210" cy="80" rx="15" ry="62" fill="#f6b7c8"/><ellipse cx="165" cy="220" rx="122" ry="116" fill="#fff" stroke="#a98f8a" strokeWidth="8"/><circle cx="122" cy="211" r="12" fill="#3c3434"/><circle cx="207" cy="211" r="12" fill="#3c3434"/>{action==='wow'?<ellipse cx="165" cy="251" rx="12" ry="17" fill="#9a6666"/>:<path d="M150 250 Q165 266 180 250" stroke="#805c5c" strokeWidth="6" fill="none" strokeLinecap="round"/>}<ellipse cx="91" cy="247" rx="20" ry="12" fill="#ffb7c7" opacity=".8"/><ellipse cx="239" cy="247" rx="20" ry="12" fill="#ffb7c7" opacity=".8"/><ellipse cx="165" cy="395" rx="92" ry="82" fill="#fff" stroke="#a98f8a" strokeWidth="8"/><path d={arm?'M88 350 Q25 300 38 255':'M88 350 Q38 380 45 410'} stroke="#a98f8a" strokeWidth="24" fill="none" strokeLinecap="round"/><path d={arm?'M242 350 Q300 300 285 240':'M242 350 Q292 380 285 410'} stroke="#a98f8a" strokeWidth="24" fill="none" strokeLinecap="round"/><ellipse cx="105" cy="470" rx="53" ry="20" fill="#fff" stroke="#a98f8a" strokeWidth="7"/><ellipse cx="225" cy="470" rx="53" ry="20" fill="#fff" stroke="#a98f8a" strokeWidth="7"/></svg></div>};
-const Scene:React.FC<{data:SceneData;index:number}>=({data,index})=>{const f=useCurrentFrame();const p=palettes[data.background]||palettes.meadow;const fade=interpolate(f,[0,18,282,300],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});const drift=interpolate(f,[0,300],[0,-100]);return <AbsoluteFill style={{opacity:fade,background:`linear-gradient(180deg,${p[0]} 0%,${p[1]} 66%,${p[2]} 66%,${p[3]} 100%)`}}><div style={{position:'absolute',right:210,top:80,width:150,height:150,borderRadius:'50%',background:'#fff2ad',boxShadow:'0 0 70px #fff3b5'}}/>{[0,1,2,3].map(i=><div key={i} style={{position:'absolute',left:120+i*480,top:105+(i%2)*75,fontSize:82,opacity:.7}}>☁</div>)}<div style={{position:'absolute',bottom:160,left:drift-150,width:1000,height:300,borderRadius:'50%',background:p[2]}}/><div style={{position:'absolute',bottom:80,right:-drift-200,width:1100,height:350,borderRadius:'50%',background:p[3]}}/>{Array.from({length:12},(_,i)=><div key={i} style={{position:'absolute',left:70+i*155,bottom:105+(i%3)*28,fontSize:54,transform:`rotate(${Math.sin(f/12+i)*9}deg)`}}>{['🌼','🌷','🌸','🌻'][i%4]}</div>)}<Bunny action={data.action}/>{data.action==='wave'||data.action==='happy'?<div style={{position:'absolute',right:350,bottom:220,fontSize:150,transform:`translateY(${Math.sin(f/8)*9}px)`}}>🐸</div>:null}<div style={{position:'absolute',top:42,left:65,fontSize:27,fontWeight:800,letterSpacing:4,color:'#fff',textShadow:'0 2px 5px #456'}}>LITTLE WONDER STORIES</div><div style={{position:'absolute',top:105,left:65,fontSize:48,fontWeight:900,color:'#fff',textShadow:'0 3px 8px #456'}}>{data.title}</div><div style={{position:'absolute',left:0,right:0,bottom:45,textAlign:'center',fontSize:47,fontWeight:800,color:'#fff',textShadow:'0 3px 8px #355',padding:'0 100px'}}>{data.caption}</div><div style={{position:'absolute',top:42,right:65,fontSize:25,color:'#fff',fontWeight:700}}>{index+1} / {story.scenes.length}</div></AbsoluteFill>};
-export const KidsStory:React.FC=()=> <AbsoluteFill style={{fontFamily:'Arial,sans-serif',background:'#8bd8ff'}}><Audio src={staticFile('audio/narration.wav')} volume={1}/><Audio src={staticFile('audio/music.wav')} volume={0.14}/>{story.scenes.map((s,i)=><Sequence key={i} from={i*300} durationInFrames={300}><Scene data={s} index={i}/></Sequence>)}</AbsoluteFill>;
+const sky:Record<string,string>={sunrise:'#75d8ff',garden:'#9ce7cf',forest:'#8bd8ff',rainbow:'#a8ddff',hill:'#ffbd86',magic:'#9b8de8'};
+const Fox:React.FC<{mood:string;side?:number}> = ({mood,side=0}) => {
+ const f=useCurrentFrame(); const bob=Math.sin(f/5+side)*15;
+ return <svg viewBox="0 0 300 390" width="100%" height="100%" style={{overflow:'visible',filter:'drop-shadow(0 9px 4px #42635a55)'}}>
+ <g transform={`translate(0 ${bob})`}>
+ <path d="M65 115 L35 18 Q100 28 123 93Z" fill="#e98b35" stroke="#a95424" strokeWidth="7"/><path d="M235 115 L265 18 Q200 28 177 93Z" fill="#e98b35" stroke="#a95424" strokeWidth="7"/>
+ <path d="M54 75 L48 39 L91 91Z M246 75 L252 39 L209 91Z" fill="#f7c2a4"/>
+ <ellipse cx="150" cy="160" rx="112" ry="105" fill="#f39a43" stroke="#a95424" strokeWidth="7"/>
+ <ellipse cx="150" cy="203" rx="72" ry="48" fill="#fff0dc"/>
+ <ellipse cx="112" cy="154" rx="13" ry="19" fill="#382b2a"/><ellipse cx="188" cy="154" rx="13" ry="19" fill="#382b2a"/>
+ <circle cx="116" cy="148" r="5" fill="white"/><circle cx="192" cy="148" r="5" fill="white"/>
+ <ellipse cx="150" cy="187" rx="12" ry="9" fill="#57332d"/>
+ <path d={mood==='wow'?'M132 211 Q150 236 168 211':mood==='sad'?'M132 225 Q150 205 168 225':'M132 211 Q150 232 168 211'} fill="none" stroke="#75423a" strokeWidth="6" strokeLinecap="round"/>
+ <ellipse cx="88" cy="193" rx="18" ry="10" fill="#ffb4a5" opacity=".8"/><ellipse cx="212" cy="193" rx="18" ry="10" fill="#ffb4a5" opacity=".8"/>
+ <path d="M105 260 Q150 235 195 260 L220 350 Q150 375 80 350Z" fill="#f39a43" stroke="#a95424" strokeWidth="7"/>
+ <path d="M104 286 Q65 310 48 270 M196 286 Q235 310 252 270" stroke="#a95424" strokeWidth="22" fill="none" strokeLinecap="round"/>
+ <ellipse cx="112" cy="354" rx="42" ry="18" fill="#fff0dc"/><ellipse cx="188" cy="354" rx="42" ry="18" fill="#fff0dc"/>
+ <path d="M218 315 Q285 285 268 350 Q247 382 210 350" fill="#e98b35" stroke="#a95424" strokeWidth="7"/>
+ </g></svg>;
+};
+const Bunny:React.FC<{mood:string;side?:number}> = ({mood,side=0}) => {
+ const f=useCurrentFrame(); const bob=Math.sin(f/5+side)*13;
+ return <svg viewBox="0 0 300 390" width="100%" height="100%" style={{overflow:'visible',filter:'drop-shadow(0 9px 4px #42635a55)'}}>
+ <g transform={`translate(0 ${bob})`}>
+ <ellipse cx="95" cy="65" rx="32" ry="83" fill="#8bd9c5" stroke="#4d9e8b" strokeWidth="7" transform="rotate(-13 95 65)"/><ellipse cx="205" cy="65" rx="32" ry="83" fill="#8bd9c5" stroke="#4d9e8b" strokeWidth="7" transform="rotate(13 205 65)"/>
+ <ellipse cx="95" cy="67" rx="14" ry="57" fill="#f6a9bd"/><ellipse cx="205" cy="67" rx="14" ry="57" fill="#f6a9bd"/>
+ <ellipse cx="150" cy="170" rx="112" ry="104" fill="#a5ead6" stroke="#4d9e8b" strokeWidth="7"/>
+ <ellipse cx="113" cy="165" rx="12" ry="18" fill="#3c514b"/><ellipse cx="187" cy="165" rx="12" ry="18" fill="#3c514b"/>
+ <circle cx="116" cy="159" r="5" fill="white"/><circle cx="190" cy="159" r="5" fill="white"/>
+ <ellipse cx="150" cy="198" rx="10" ry="8" fill="#ef9eb0"/><path d={mood==='wow'?'M135 220 Q150 241 165 220':'M135 216 Q150 232 165 216'} stroke="#527d70" strokeWidth="6" fill="none" strokeLinecap="round"/>
+ <ellipse cx="87" cy="205" rx="18" ry="10" fill="#ffb4c7" opacity=".8"/><ellipse cx="213" cy="205" rx="18" ry="10" fill="#ffb4c7" opacity=".8"/>
+ <path d="M105 265 Q150 240 195 265 L218 350 Q150 375 82 350Z" fill="#a5ead6" stroke="#4d9e8b" strokeWidth="7"/>
+ <path d="M105 290 Q65 320 48 278 M195 290 Q235 320 252 278" stroke="#4d9e8b" strokeWidth="22" fill="none" strokeLinecap="round"/>
+ <ellipse cx="112" cy="355" rx="42" ry="18" fill="#d8fff3"/><ellipse cx="188" cy="355" rx="42" ry="18" fill="#d8fff3"/>
+ </g></svg>;
+};
+const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
+ const f=useCurrentFrame(); const bg=sky[data.background]||sky.garden;
+ const zoom=interpolate(f,[0,300],[1,1.12]); const bounce=Math.sin(f/7)*10;
+ const props=['🌈','🫧','⭐','🦋','🎈','✨']; const prop=props[index%props.length];
+ return <AbsoluteFill style={{background:`linear-gradient(180deg,${bg} 0%,#e8f9ff 67%,#8cda83 67%,#5dbb72 100%)`,overflow:'hidden'}}>
+ <div style={{position:'absolute',inset:0,transform:`scale(${zoom})`}}>
+ {Array.from({length:5},(_,i)=><div key={i} style={{position:'absolute',left:80+i*390,top:160+(i%2)*80,fontSize:85,opacity:.75}}>☁️</div>)}
+ <div style={{position:'absolute',top:235,left:0,right:0,height:15,background:'#ffffff55'}}/>
+ {Array.from({length:10},(_,i)=><div key={i} style={{position:'absolute',bottom:130+(i%3)*30,left:30+i*205,fontSize:55,transform:`rotate(${Math.sin(f/8+i)*12}deg)`}}>{['🌼','🌷','🌻','🍀'][i%4]}</div>)}
+ <div style={{position:'absolute',right:120,top:210,fontSize:145,transform:`translateY(${bounce}px) rotate(${f%360}deg)`}}>{prop}</div>
+ <div style={{position:'absolute',left:'8%',bottom:180,width:'38%',height:500}}><Fox mood={data.action}/></div>
+ <div style={{position:'absolute',right:'8%',bottom:180,width:'38%',height:500}}><Bunny mood={data.action}/></div>
+ </div>
+ <div style={{position:'absolute',top:55,left:45,right:45,textAlign:'center',fontSize:34,fontWeight:900,color:'#fff',textShadow:'0 3px 7px #285b68'}}>PIKOLUMI WORLD</div>
+ <div style={{position:'absolute',top:135,left:55,right:55,textAlign:'center',fontSize:72,fontWeight:1000,color:'#ffdf4e',letterSpacing:2,textShadow:'-4px -4px #fff,4px 4px #e56a48,0 8px 10px #376'}}> {data.title} </div>
+ <div style={{position:'absolute',bottom:48,left:40,right:40,padding:'22px 28px',borderRadius:38,background:'#ffffffeb',textAlign:'center',fontSize:43,fontWeight:900,color:'#24566a',boxShadow:'0 8px 0 #4eaf9b'}}>{data.caption}</div>
+ <div style={{position:'absolute',top:245,left:45,fontSize:30,fontWeight:900,color:'#fff',textShadow:'0 3px 6px #345'}}>{index+1} / 6</div>
+ </AbsoluteFill>;
+};
+export const KidsStory:React.FC=()=> <AbsoluteFill style={{fontFamily:'Arial,sans-serif'}}><Audio src={staticFile('audio/narration.wav')} volume={1}/><Audio src={staticFile('audio/music.wav')} volume={0.12}/>{story.scenes.map((s,i)=><Sequence key={i} from={i*300} durationInFrames={300}><Scene data={s} index={i}/></Sequence>)}</AbsoluteFill>;
