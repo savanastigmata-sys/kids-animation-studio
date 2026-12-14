@@ -1,47 +1,47 @@
 {
-  "title": "Luna and the Little Star",
+  "title": "Piko & Lumi: The Rainbow Mystery!",
   "language": "en",
   "scenes": [
     {
-      "title": "A Star Falls Nearby",
-      "caption": "Luna spotted a tiny star in the meadow.",
-      "narration": "One peaceful evening, a little rabbit named Luna was hopping through a meadow when she saw a tiny star fall softly into the grass.",
-      "background": "sunset",
-      "action": "look"
-    },
-    {
-      "title": "A Little Star Needs Help",
-      "caption": "The little star could not find its way home.",
-      "narration": "The tiny star was safe, but it looked worried. It had lost its way home and its light was growing dim.",
-      "background": "meadow",
+      "title": "WHERE DID THE COLORS GO?!",
+      "caption": "Oh no! The rainbow is disappearing!",
+      "narration": "Whoa! Look up, friends! The rainbow is losing its colors! Piko and Lumi need your help. Can you spot the missing color?",
+      "background": "sunrise",
       "action": "wow"
     },
     {
-      "title": "A Bright Idea",
-      "caption": "Luna decided to help her new friend.",
-      "narration": "Luna smiled and promised to help. She knew the highest hill was the best place to see the whole night sky.",
+      "title": "A GREEN CLUE!",
+      "caption": "Can you find something GREEN?",
+      "narration": "Piko found a tiny green sparkle near the garden. Lumi is looking for something green. Can you find a green leaf? Point to it!",
+      "background": "garden",
+      "action": "look"
+    },
+    {
+      "title": "FOLLOW THE BUBBLES!",
+      "caption": "Pop, pop! Follow the magic bubbles!",
+      "narration": "Pop! A bubble floats by. Then another, and another! Piko jumps high while Lumi follows the bubbles through the forest. What a fun chase!",
       "background": "forest",
       "action": "hop"
     },
     {
-      "title": "The Long Way Up",
-      "caption": "Together, they followed the glowing path.",
-      "narration": "Step by step, Luna and the little star travelled along a winding path, past tall trees and flowers glowing in the moonlight.",
-      "background": "garden",
-      "action": "walk"
+      "title": "MIX THE COLORS!",
+      "caption": "Yellow plus blue makes GREEN!",
+      "narration": "Lumi has a bright idea! Yellow and blue make green. Let's say it together: yellow... blue... GREEN! The garden is glowing again!",
+      "background": "rainbow",
+      "action": "happy"
     },
     {
-      "title": "A Sky Full of Friends",
-      "caption": "The other stars began to shine back.",
-      "narration": "At the top of the hill, Luna lifted the little star high. One by one, the stars in the sky began to twinkle and shine brighter.",
-      "background": "sunny",
+      "title": "THE BIG RAINBOW SURPRISE!",
+      "caption": "Look! Every color is back!",
+      "narration": "Piko waves the magic paintbrush and... WOW! Red, orange, yellow, green, blue, and purple! The whole rainbow is back. Great job, everyone!",
+      "background": "hill",
       "action": "wave"
     },
     {
-      "title": "A Light That Stays",
-      "caption": "Kindness made the whole night brighter.",
-      "narration": "The little star floated home, shining brighter than ever. Luna watched happily, knowing that helping a friend had made the night magical.",
-      "background": "sunset",
+      "title": "YOU SAVED THE RAINBOW!",
+      "caption": "You are a color superstar!",
+      "narration": "Hooray! You helped Piko and Lumi save the rainbow. Give yourself a big clap! See you next time for another colorful adventure. Bye, friends!",
+      "background": "magic",
       "action": "happy"
     }
   ]
