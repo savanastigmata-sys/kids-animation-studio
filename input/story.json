@@ -1,0 +1,48 @@
+{
+  "title": "The Little Rabbit and the Magical Garden",
+  "language": "en",
+  "scenes": [
+    {
+      "title": "A Curious Little Rabbit",
+      "caption": "Milo loved exploring the world around him.",
+      "narration": "In a quiet little meadow lived Milo, a curious rabbit who loved discovering new things.",
+      "background": "meadow",
+      "action": "hop"
+    },
+    {
+      "title": "A Tiny Golden Light",
+      "caption": "One morning, a golden light danced in the grass.",
+      "narration": "One sunny morning, Milo noticed a tiny golden light sparkling between the flowers.",
+      "background": "sunny",
+      "action": "look"
+    },
+    {
+      "title": "The Secret Path",
+      "caption": "He followed it along a winding path.",
+      "narration": "He followed the little light along a winding path, past soft green leaves and colorful flowers.",
+      "background": "forest",
+      "action": "walk"
+    },
+    {
+      "title": "The Magical Garden",
+      "caption": "A beautiful garden appeared before his eyes!",
+      "narration": "At the end of the path, Milo found a magical garden filled with glowing flowers and friendly butterflies.",
+      "background": "garden",
+      "action": "wow"
+    },
+    {
+      "title": "A New Friend",
+      "caption": "A shy little frog waved hello.",
+      "narration": "A little frog named Pip peeked out from behind a leaf and gave Milo a cheerful wave.",
+      "background": "garden",
+      "action": "wave"
+    },
+    {
+      "title": "The Best Discovery",
+      "caption": "The best adventures are even better with friends.",
+      "narration": "Milo and Pip became friends. And Milo learned that the most magical discoveries are the friends we meet along the way.",
+      "background": "sunset",
+      "action": "happy"
+    }
+  ]
+}

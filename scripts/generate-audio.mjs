@@ -1,25 +1,8 @@
-import fs from 'node:fs';
-import path from 'node:path';
-
-const dir = 'public/audio';
-fs.mkdirSync(dir, {recursive: true});
-const sampleRate = 44100;
-const seconds = 30;
-const samples = sampleRate * seconds;
-const data = Buffer.alloc(samples * 2);
-const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
-for (let i = 0; i < samples; i++) {
-  const t = i / sampleRate;
-  const note = notes[Math.floor(t * 2) % notes.length];
-  const fade = Math.min(1, t / 1.5, (seconds - t) / 2);
-  const envelope = Math.pow(Math.max(0, Math.sin(Math.PI * (t * 2 % 1))), 1.5);
-  const wave = Math.sin(2 * Math.PI * note * t) * 0.12 + Math.sin(2 * Math.PI * note * 2 * t) * 0.025;
-  data.writeInt16LE(Math.max(-32767, Math.min(32767, wave * envelope * fade * 32767)), i * 2);
-}
-const header = Buffer.alloc(44);
-header.write('RIFF',0); header.writeUInt32LE(36 + data.length,4); header.write('WAVE',8);
-header.write('fmt ',12); header.writeUInt32LE(16,16); header.writeUInt16LE(1,20);
-header.writeUInt16LE(1,22); header.writeUInt32LE(sampleRate,24); header.writeUInt32LE(sampleRate*2,28);
-header.writeUInt16LE(2,32); header.writeUInt16LE(16,34); header.write('data',36); header.writeUInt32LE(data.length,40);
-fs.writeFileSync(path.join(dir,'gentle-garden.wav'), Buffer.concat([header,data]));
-console.log('Generated gentle-garden.wav');
+import fs from 'node:fs'; import {execFileSync} from 'node:child_process'; import path from 'node:path';
+const story=JSON.parse(fs.readFileSync('input/story.json','utf8')); const dir='public/audio'; fs.mkdirSync(dir,{recursive:true});
+fs.writeFileSync(path.join(dir,'narration.txt'),story.scenes.map(s=>s.narration).join(' '));
+execFileSync('espeak-ng',['-v','en-us+f3','-s','145','-a','165','-f',path.join(dir,'narration.txt'),'-w',path.join(dir,'narration.wav')]);
+const rate=44100,seconds=60,n=rate*seconds,data=Buffer.alloc(n*2),notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,587.33,659.25,783.99];
+for(let i=0;i<n;i++){const t=i/rate,freq=notes[Math.floor(t*2)%notes.length],fade=Math.min(1,t/2,(seconds-t)/3),env=Math.pow(Math.max(0,Math.sin(Math.PI*(t*2%1))),1.5),wave=(Math.sin(2*Math.PI*freq*t)*.12+Math.sin(2*Math.PI*freq*2*t)*.025)*env*fade;data.writeInt16LE(Math.max(-32767,Math.min(32767,wave*32767)),i*2);}
+const h=Buffer.alloc(44);h.write('RIFF',0);h.writeUInt32LE(36+data.length,4);h.write('WAVE',8);h.write('fmt ',12);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(1,22);h.writeUInt32LE(rate,24);h.writeUInt32LE(rate*2,28);h.writeUInt16LE(2,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(data.length,40);fs.writeFileSync(path.join(dir,'music.wav'),Buffer.concat([h,data]));
+console.log('Generated English narration and original background music.');

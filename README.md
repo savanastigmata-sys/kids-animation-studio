@@ -1,22 +1,10 @@
-# Kids Animation Studio
+# AUTO VIDEO STUDIO — KIDS EDITION
+Automated 2D children's story renderer using Remotion and GitHub Actions.
 
-A first working prototype for automatically rendering a short, original 2D children's animation.
+Output: 60 seconds, 1920x1080, 30 FPS, H.264 MP4; six story scenes; recurring 2D rabbit; English narration generated locally with espeak-ng; original generated instrumental soundtrack; on-screen captions.
 
-## First test: The Little Rabbit and the Magical Garden
+Render: open Actions, choose AUTO VIDEO STUDIO - Kids Final MP4, press Run workflow, then download AUTO-VIDEO-STUDIO-FINAL-MP4 after success.
 
-- 30 seconds
-- 1920x1080 landscape
-- 30 fps
-- Procedural 2D vector character and scenery
-- Generated instrumental WAV soundtrack
-- MP4 exported as a GitHub Actions artifact
+Change story: edit input/story.json on main. Keep six scenes. Each scene uses title, caption, narration, background (meadow, sunny, forest, garden, sunset), and action (hop, look, walk, wow, wave, happy).
 
-## Run
-
-1. Open the **Actions** tab.
-2. Select **Render Kids Animation**.
-3. Press **Run workflow**.
-4. Wait for the job to finish.
-5. Download the `kids-animation-mp4` artifact from the completed run.
-
-This prototype uses programmatic 2D animation. It does not require a paid AI video-generation API. The first version uses a built-in rabbit illustration and generated music; later versions can accept story data and additional character designs.
+This is programmatic 2D animation, not a generative AI video service. Gemini can help author story JSON. No paid video-generation API is used. Voice is local synthetic TTS, not a human voice. Current output is landscape 16:9. Artifacts remain available for seven days.
